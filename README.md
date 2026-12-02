@@ -68,3 +68,11 @@ All work in this repository is my own, completed individually.
 Labs are organized by week (`week-01/` through `week-11/`). Each folder contains the
 deliverable report, supporting artifacts (scans, logs, scripts, configs), and a
 `notes.md` with working notes taken during the lab.
+
+## Automation Portfolio
+
+Alongside the security labs, I build workflow automations with Make.com for small teams: invoice reminders, donor thank-you drafts, and other tasks a team does by hand every week. Each build keeps a person in charge of anything that goes out the door, and is tested on made-up data first.
+
+Live page: https://juniordafuture.github.io/cybersecurity-portfolio/automation/
+
+Source and write-ups: [automation/](automation/)

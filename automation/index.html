@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation Portfolio — Dwayne Saxton</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1c1c1e; background: #f5f5f7; line-height: 1.6; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { border-bottom: 3px solid #0a66c2; padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  .sub { color: #555; margin: 0 0 12px; }
+  .links a { color: #0a66c2; text-decoration: none; margin-right: 16px; font-weight: 600; }
+  .links a:hover { text-decoration: underline; }
+  h2 { font-size: 1.35rem; margin: 32px 0 8px; }
+  h3 { font-size: 1.1rem; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 24px; margin: 16px 0; }
+  .badge { display: inline-block; background: #e8f3e8; color: #1d6b1d; font-size: 0.85rem; font-weight: 700; border-radius: 999px; padding: 2px 12px; margin-bottom: 8px; }
+  .badge.soon { background: #fff3cd; color: #7a5b00; }
+  ul { margin: 8px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  .flow { background: #f0f4f8; border-radius: 8px; padding: 12px 16px; font-size: 0.95rem; margin: 12px 0; }
+  .flow b { color: #0a66c2; }
+  .detail { color: #0a66c2; font-weight: 600; text-decoration: none; }
+  .detail:hover { text-decoration: underline; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #ddd; color: #777; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Automation Portfolio</h1>
+    <p class="sub">Dwayne Saxton — IT Support Specialist, AI Solutions Practitioner (AI Tech Corps, Founding Class)</p>
+    <p class="links">
+      <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>
+      <a href="https://github.com/juniordafuture">GitHub</a>
+    </p>
+  </header>
+
+  <p>Real automation for real work. Each build below solves a problem a small team actually has, runs on the tools they already use, and keeps a person in charge of anything that goes out the door. Nothing here sends, charges, or deletes without a human approving it first. Every build is tested on made-up data before it ever touches a real client.</p>
+
+  <h2>Builds</h2>
+
+  <div class="card">
+    <span class="badge">Built and tested</span>
+    <h3 style="margin-top:4px;">Invoice Payment Reminders</h3>
+    <p><strong>The problem.</strong> Small businesses lose money on invoices that are simply forgotten. The owner knows who owes what, but chasing payment takes time nobody has, and the first reminder often goes out weeks late.</p>
+    <p><strong>What it does.</strong> Every morning it checks a Google Sheet of invoices and sends the right reminder for each unpaid one, then records it. Day 3 gets a friendly reminder, day 7 a firmer follow-up, day 14 a final reminder. The moment the owner marks an invoice Paid, Paused, or Disputed, reminders stop for it.</p>
+    <p><strong>The human check.</strong> The owner approves the three reminder wordings once, before the build goes live. After that, routine reminders send on their own. The exceptions never send: any invoice over $1,000, a disputed invoice, or a first reminder to a brand new client is held instead. The row is marked Paused in the sheet, and the owner decides.</p>
+    <p><strong>Apps:</strong> Google Sheets, Gmail. Built in Make.com. No custom code, so the client can run it and change the wording themselves.</p>
+    <div class="flow"><b>Flow:</b> Daily schedule → find Unpaid rows → filter (fewer than 3 reminders sent, reminder date arrived, not already sent today, $1,000 or under) → record the reminder in the sheet first → router: friendly, firm, or final → Gmail sends. Invoices over $1,000 take a separate path that marks them Paused and sends nothing.</div>
+    <p><strong>Tested.</strong> Four made-up invoices, no email to a real client. Clean run: friendly for the day-3 invoice, firm for the day-7 invoice, nothing for the paid one. Second run the same day: nothing sent. High-amount run: the $5,000 invoice was marked Paused and got no email.</p>
+    <p><strong>Status:</strong> Built and verified December 2026. Switched off until a client approves it for live use.</p>
+    <p><a class="detail" href="invoice-reminders.md">Read the full write-up →</a></p>
+  </div>
+
+  <div class="card">
+    <span class="badge soon">Coming next</span>
+    <h3 style="margin-top:4px;">Donor Thank-You Drafts</h3>
+    <p>A new donor row lands in a sheet, and the build drafts a short thank-you letter from just the name, amount, date, and fund. A person checks the draft against the facts, marks it approved, and only then does it send. Built from real nonprofit work where one person writes about 120 thank-you letters a month.</p>
+  </div>
+
+  <footer>
+    <p>Built with Make.com. Each build starts from a task a team does by hand every week, and ends with a handover note so the client can run it without me. Want one built for your team? Reach me on <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>.</p>
+  </footer>
+</div>
+</body>
+</html>
