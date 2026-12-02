@@ -25,6 +25,9 @@
   .flow b { color: #0a66c2; }
   .detail { color: #0a66c2; font-weight: 600; text-decoration: none; }
   .detail:hover { text-decoration: underline; }
+  input { width: 100%; max-width: 320px; padding: 8px 10px; margin: 4px 0 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+  button { background: #0a66c2; color: #fff; border: none; border-radius: 6px; padding: 10px 18px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: default; }
   footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #ddd; color: #777; font-size: 0.9rem; }
 </style>
 </head>
@@ -57,6 +60,21 @@
   </div>
 
   <div class="card">
+    <span class="badge">Try it yourself</span>
+    <h3 style="margin-top:4px;">Try the reminder draft</h3>
+    <p>Type in an invoice and get the draft reminder back, the same draft the build sends on day 3. Nothing is emailed to anyone and nothing is saved. The example values are already filled in, so you can just press the button.</p>
+    <form id="demo-form">
+      <label>Invoice number<br><input type="text" id="demo-invoice" value="INV-101" required></label><br>
+      <label>Client name<br><input type="text" id="demo-client" value="Maya Thompson" required></label><br>
+      <label>Amount (USD)<br><input type="text" id="demo-amount" value="250" required></label><br>
+      <label>Due date<br><input type="date" id="demo-due" value="2026-11-27" required></label><br>
+      <button type="submit" id="demo-submit">Get the draft</button>
+    </form>
+    <pre id="demo-result" style="white-space: pre-wrap; background: #f0f4f8; border-radius: 8px; padding: 12px 16px; display: none;"></pre>
+    <p style="color: #555; font-size: 0.9rem;">Demo only. The live build sends the real reminder by email, after the owner approves the wording.</p>
+  </div>
+
+  <div class="card">
     <span class="badge soon">Coming next</span>
     <h3 style="margin-top:4px;">Donor Thank-You Drafts</h3>
     <p>A new donor row lands in a sheet, and the build drafts a short thank-you letter from just the name, amount, date, and fund. A person checks the draft against the facts, marks it approved, and only then does it send. Built from real nonprofit work where one person writes about 120 thank-you letters a month.</p>
@@ -66,5 +84,33 @@
     <p>Built with Make.com. Each build starts from a task a team does by hand every week, and ends with a handover note so the client can run it without me. Want one built for your team? Reach me on <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>.</p>
   </footer>
 </div>
+<script>
+  document.getElementById('demo-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById('demo-submit');
+    var out = document.getElementById('demo-result');
+    btn.disabled = true;
+    btn.textContent = 'Drafting...';
+    out.style.display = 'block';
+    out.textContent = 'Drafting your reminder...';
+    try {
+      var res = await fetch('https://hook.us1.make.com/ao4mysxdvxzravkmyrwl4g8441buao2p', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          invoice: document.getElementById('demo-invoice').value,
+          client: document.getElementById('demo-client').value,
+          amount: document.getElementById('demo-amount').value,
+          due: document.getElementById('demo-due').value
+        })
+      });
+      out.textContent = await res.text();
+    } catch (err) {
+      out.textContent = 'The demo did not answer. Please try again in a moment.';
+    }
+    btn.disabled = false;
+    btn.textContent = 'Get the draft';
+  });
+</script>
 </body>
 </html>
